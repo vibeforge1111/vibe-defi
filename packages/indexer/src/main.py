@@ -1,3 +1,4 @@
+import argparse
 import asyncio
 import logging
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -82,6 +83,10 @@ class Indexer:
 
 async def main():
     """Main entry point"""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true", help="Print pool count without processing")
+    args = parser.parse_args()
+
     indexer = Indexer()
     indexer.start()
 
